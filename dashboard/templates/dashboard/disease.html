@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Leaf Disease Detection</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid green;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress {
+            width: 100%;
+            background: #ddd;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 25px;
+            background: green;
+            width: 0%;
+            text-align: center;
+            color: white;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Leaf Disease AI Scanner</h2>
+
+<form id="scanForm">
+    {% csrf_token %}
+    <input type="file" name="image" required><br><br>
+
+    <input type="number" name="temperature" placeholder="Temperature"><br><br>
+    <input type="number" name="humidity" placeholder="Humidity"><br><br>
+
+    <button type="submit">Scan Leaf</button>
+</form>
+
+<div id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>AI analyzing leaf...</p>
+</div>
+
+<h3 id="result"></h3>
+
+<div class="progress">
+    <div id="severityBar" class="progress-bar"></div>
+</div>
+
+<h3>Disease History</h3>
+<canvas id="historyChart"></canvas>
+
+<script>
+
+document.getElementById("scanForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    document.getElementById("loading").style.display = "block";
+
+    fetch("/disease-scan/", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("loading").style.display = "none";
+
+        if(data.error){
+            alert(data.error);
+            return;
+        }
+
+        document.getElementById("result").innerText =
+            "Disease: " + data.class;
+
+        let bar = document.getElementById("severityBar");
+        bar.style.width = data.confidence + "%";
+        bar.innerText = data.confidence + "%";
+
+        loadHistory();
+    });
+});
+
+function loadHistory(){
+    fetch("/disease-history/")
+    .then(res => res.json())
+    .then(data => {
+
+        const labels = data.map(d => d.date);
+        const values = data.map(d => d.severity);
+
+        new Chart(document.getElementById("historyChart"), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Severity %',
+                    data: values
+                }]
+            }
+        });
+    });
+}
+
+loadHistory();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Farm IoT System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; margin: 0; padding: 0; }
+        nav { position: sticky; top: 0; z-index: 1000; }
+        .nav-link:hover { color: #1b5e20 !important; }
+
+        /* Hero Carousel */
+        .hero-carousel .carousel-item {
+            height: 80vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+            overflow: hidden;
+        }
+        .hero-carousel .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+        }
+        .hero-carousel .carousel-caption {
+            bottom: 50%;
+            transform: translateY(50%);
+            text-align: center;
+            z-index: 2;
+        }
+        .hero-carousel h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            min-height: 3rem;
+        }
+        .hero-carousel p {
+            font-size: 1.2rem;
+            margin-top: 0.8rem;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.5);
+        }
+        .btn-hero {
+            margin-top: 15px;
+            font-size: 1rem;
+            padding: 10px 30px;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-hero:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+        /* Floating Leaves */
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: url("{% static 'images/landing/leaf.png' %}") no-repeat center/contain;
+            opacity: 0.6;
+            pointer-events: none;
+            animation-name: floatLeaf;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes floatLeaf {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-900px) translateX(50px) rotate(360deg); opacity: 0.1; }
+        }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        h2 { font-weight: 700; margin-bottom: 40px; }
+        .card-shadow { box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 15px; transition: transform 0.4s, box-shadow 0.4s; }
+        .card-shadow:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+        .feature-icon { font-size: 3rem; color: #1b5e20; margin-bottom: 15px; transition: transform 0.3s; }
+        .feature-card:hover .feature-icon { transform: scale(1.2); }
+        .divider { height: 50px; background: linear-gradient(90deg,#c8e6c9,#a5d6a7); }
+
+        /* Footer */
+        footer { background: #1b5e20; color: #fff; padding: 40px 0; }
+        footer a { color: #fff; margin: 0 10px; font-size: 1.5rem; transition: color 0.3s; }
+        footer a:hover { color: #a5d6a7; }
+
+        /* Responsive Images */
+        img { max-width: 100%; height: auto; max-height: 350px; object-fit: cover; border-radius: 10px; }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100" tabindex="0">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm" id="navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="#">🌱 Smart Farm</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+            <a href="{% url 'login' %}" class="btn btn-success ms-3">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-primary ms-2">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Carousel -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        <div class="carousel-item active" style="background-image: url('{% static 'images/landing/greenhouse-hero.jpg' %}');">
+            <div class="overlay"></div>
+            <div class="carousel-caption">
+                <h1 id="slideHeading1"></h1>
+                <p>Advanced IoT Technology for Optimal Crop Growth</p>
+                <a href="{% url 'register' %}" class="btn btn-primary btn-hero shadow">Get Started</a>
+            </div>
+        </div>
+
+        <div class="carousel-item" style="background-image: url('{% static 'images/landing/problem1.jpg' %}');">
+            <div class="overlay"></div>
+            <div class="carousel-caption">
+                <h1 id="slideHeading2"></h1>
+                <p>Our system stabilizes conditions inside the greenhouse year-round.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item" style="background-image: url('{% static 'images/landing/problem2.jpg' %}');">
+            <div class="overlay"></div>
+            <div class="carousel-caption">
+                <h1 id="slideHeading3"></h1>
+                <p>Precision irrigation ensures minimal waste and optimal growth.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item" style="background-image: url('{% static 'images/landing/importance.jpg' %}');">
+            <div class="overlay"></div>
+            <div class="carousel-caption">
+                <h1 id="slideHeading4"></h1>
+                <p>Smart automation increases efficiency and supports modern farming.</p>
+            </div>
+        </div>
+
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+    <!-- Floating Leaves -->
+    <div class="leaf" style="left:10%; animation-duration: 18s;"></div>
+    <div class="leaf" style="left:25%; animation-duration: 22s; animation-delay: 3s;"></div>
+    <div class="leaf" style="left:50%; animation-duration: 20s; animation-delay: 1s;"></div>
+    <div class="leaf" style="left:70%; animation-duration: 25s; animation-delay: 2s;"></div>
+    <div class="leaf" style="left:85%; animation-duration: 19s; animation-delay: 4s;"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Dashboard & Analytics -->
+<section id="dashboard" class="text-center" data-aos="fade-up">
+    <div class="container">
+        <h2>Dashboard & Analytics</h2>
+        <p class="mb-4">Monitor and analyze your greenhouse data with ease.</p>
+        <img src="{% static 'images/landing/dashboard-analytics.jpg' %}" alt="Dashboard Analytics">
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Features -->
+<section id="features" class="text-center">
+    <div class="container">
+        <h2 data-aos="fade-up">Features & Benefits</h2>
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card p-4 card-shadow feature-card">
+                    <i class="bi bi-thermometer-half feature-icon"></i>
+                    <h5>Climate Control</h5>
+                    <p>Automated temperature & humidity management</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card p-4 card-shadow feature-card">
+                    <i class="bi bi-droplet-half feature-icon"></i>
+                    <h5>Smart Irrigation</h5>
+                    <p>Precision watering & nutrient delivery</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card p-4 card-shadow feature-card">
+                    <i class="bi bi-bar-chart-line feature-icon"></i>
+                    <h5>Live Data Monitoring</h5>
+                    <p>Track greenhouse conditions in real time</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- About -->
+<section id="about" class="bg-light text-center" data-aos="fade-up">
+    <div class="container">
+        <h2>About Our Greenhouse</h2>
+        <p>Innovative IoT Solutions for Modern Farming</p>
+        <p>Our smart greenhouse systems maximize yield and efficiency with advanced automation.</p>
+        <img src="{% static 'images/landing/about-greenhouse.jpg' %}" alt="About Smart Greenhouse">
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Services -->
+<section id="services" class="text-center">
+    <div class="container">
+        <h2 data-aos="fade-up">Our Services</h2>
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                <div class="card p-4 card-shadow">
+                    <i class="bi bi-tools feature-icon"></i>
+                    <h5>Installation & Setup</h5>
+                    <p>Professional greenhouse installation</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+                <div class="card p-4 card-shadow">
+                    <i class="bi bi-life-preserver feature-icon"></i>
+                    <h5>Maintenance & Support</h5>
+                    <p>24/7 technical assistance</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+                <div class="card p-4 card-shadow">
+                    <i class="bi bi-lightbulb feature-icon"></i>
+                    <h5>Consulting & Optimization</h5>
+                    <p>Expert agricultural advice</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Contact -->
+<section id="contact" class="bg-light" data-aos="fade-up">
+    <div class="container">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" placeholder="Your Name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Your Email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-hero">Send Message</button>
+                </form>
+                <div class="text-center mt-4">
+                    <p>Call Us: +1 (800) 123-4567</p>
+                    <p>Email: info@smartgreenhouse.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+    <div class="container">
+        &copy; 2026 Smart Farm IoT System
+        <div class="mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ once: true, offset: 120, duration: 900 });
+
+    const slidesText = [
+        {id: "slideHeading1", text: "Revolutionizing Agriculture with Smart Greenhouse Solutions"},
+        {id: "slideHeading2", text: "Unpredictable Weather Affecting Crops"},
+        {id: "slideHeading3", text: "Inefficient Water & Nutrient Use"},
+        {id: "slideHeading4", text: "Maximize Yield & Sustainability"}
+    ];
+
+    function typeText(elementId, text, speed=50) {
+        const el = document.getElementById(elementId);
+        el.textContent = "";
+        let i = 0;
+        const typer = setInterval(() => {
+            if (i < text.length) { el.textContent += text[i]; i++; } else clearInterval(typer);
+        }, speed);
+    }
+
+    function startTypingForActiveSlide() {
+        const activeSlide = document.querySelector(".carousel-item.active h1");
+        slidesText.forEach(s => { if (s.id === activeSlide.id) typeText(s.id, s.text, 40); });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => { startTypingForActiveSlide(); });
+    document.getElementById("heroCarousel").addEventListener("slid.bs.carousel", () => { startTypingForActiveSlide(); });
+</script>
+</body>
+</html>

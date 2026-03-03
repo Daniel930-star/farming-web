@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Farm Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f7;
+        }
+
+        /* Full-screen flex container */
+        .dashboard-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #1b5e20;
+            color: white;
+            width: 250px;
+            transition: width 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar.collapsed { width: 80px; }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover { background: rgba(255,255,255,0.1); border-radius: 5px; }
+        .sidebar a i { margin-right: 10px; font-size: 1.2rem; transition: margin 0.3s; }
+        .sidebar.collapsed a span { display: none; }
+        .sidebar.collapsed a i { margin-right: 0; width: 100%; text-align: center; }
+
+        .sidebar h4 { text-align: center; margin-bottom: 1rem; font-size: 1.3rem; transition: opacity 0.3s; }
+        .sidebar.collapsed h4 { opacity: 0; }
+
+        .toggle-btn { cursor: pointer; color: white; margin: 10px; font-size: 1.3rem; }
+
+        /* Main content fills the remaining space */
+        .main {
+            flex-grow: 1; /* Takes remaining width */
+            height: 100%;
+            overflow-y: auto; /* Scroll inside content if needed */
+            padding: 20px;
+        }
+
+        /* Keep logout button at bottom */
+        .sidebar a.logout {
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <span class="toggle-btn" id="toggleBtn"><i class="bi bi-list"></i></span>
+            <h4>🌱 Smart Farm</h4>
+            <a href="{% url 'home' %}"><i class="bi bi-speedometer2"></i> <span>Dashboard</span></a>
+            <a href="{% url 'environment' %}"><i class="bi bi-thermometer-half"></i> <span>Environment</span></a>
+            <a href="{% url 'irrigation' %}"><i class="bi bi-water"></i> <span>Irrigation</span></a>
+            <a href="{% url 'lighting' %}"><i class="bi bi-lightbulb"></i> <span>Lighting</span></a>
+            <a href="{% url 'fertilizer' %}"><i class="bi bi-droplet-half"></i> <span>Fertilizer</span></a>
+            <a href="{% url 'alerts' %}"><i class="bi bi-bell"></i> <span>Alerts</span></a>
+            <a href="{% url 'settings' %}"><i class="bi bi-gear"></i> <span>Settings</span></a>
+            <a href="{% url 'logout' %}" class="text-danger logout"><i class="bi bi-box-arrow-right"></i> <span>Logout</span></a>
+            <a href="{% url 'disease' %}"><i class="bi bi-gear"></i> <span>Disease</span></a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main" id="mainContent">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Sidebar Toggle Script -->
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+</body>
+</html>

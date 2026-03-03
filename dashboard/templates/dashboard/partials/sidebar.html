@@ -1,0 +1,29 @@
+<div class="sidebar bg-dark text-white vh-100 p-3 position-fixed" style="width: 250px;">
+    <h4 class="text-center mb-4 fw-bold">🌱 Smart Farm</h4>
+    <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="{% url 'home' %}">Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="{% url 'environment' %}">Environment</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="{% url 'irrigation' %}">Irrigation</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="{% url 'lighting' %}">Lighting</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="{% url 'fertilizer' %}">Fertilizer</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="#">Disease AI</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link text-white fw-semibold" href="{% url 'alerts' %}">Alerts</a>
+        </li>
+        <li class="nav-item mt-3">
+            <a class="nav-link text-danger fw-bold" href="{% url 'logout' %}">Logout</a>
+        </li>
+    </ul>
+</div>

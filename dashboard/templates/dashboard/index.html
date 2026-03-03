@@ -1,0 +1,179 @@
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<div class="container-fluid py-3">
+    <h2 class="mb-4">🌿 Smart Farm Dashboard</h2>
+
+    <!-- Sensor Data Row -->
+    <div class="row g-4">
+
+        <!-- Temperature -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-thermometer-half fs-2 text-danger me-3"></i>
+                        <div>
+                            <h6 class="card-title mb-1">Temperature</h6>
+                            <h3 class="mb-0" id="temperature">-- °C</h3>
+                        </div>
+                    </div>
+                    <div class="progress mt-2 rounded-pill" style="height: 6px;">
+                        <div class="progress-bar bg-danger" id="tempProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Humidity -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-droplet fs-2 text-primary me-3"></i>
+                        <div>
+                            <h6 class="card-title mb-1">Humidity</h6>
+                            <h3 class="mb-0" id="humidity">-- %</h3>
+                        </div>
+                    </div>
+                    <div class="progress mt-2 rounded-pill" style="height: 6px;">
+                        <div class="progress-bar bg-primary" id="humidityProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soil Moisture -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-moisture fs-2 text-success me-3"></i>
+                        <div>
+                            <h6 class="card-title mb-1">Soil Moisture</h6>
+                            <h3 class="mb-0" id="moisture">-- %</h3>
+                        </div>
+                    </div>
+                    <div class="progress mt-2 rounded-pill" style="height: 6px;">
+                        <div class="progress-bar bg-success" id="moistureProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Light -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-lightbulb fs-2 text-warning me-3"></i>
+                        <div>
+                            <h6 class="card-title mb-1">Light</h6>
+                            <h3 class="mb-0" id="light">-- lx</h3>
+                        </div>
+                    </div>
+                    <div class="progress mt-2 rounded-pill" style="height: 6px;">
+                        <div class="progress-bar bg-warning" id="lightProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Actuator Controls Row -->
+    <div class="row g-4 mt-4">
+
+        <!-- Water Pump -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-water me-2"></i> Water Pump</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="waterPumpToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mist Sprayer -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-cloud-rain me-2"></i> Mist Sprayer</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="mistSprayerToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cooling Fan -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-fan me-2"></i> Cooling Fan</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="coolingFanToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grow Light -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-lightbulb-fill me-2"></i> Grow Light</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="growLightToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Fertilizer Pump -->
+    <div class="row g-4 mt-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-droplet-half me-2"></i> Fertilizer Pump</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="fertilizerPumpToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- JS to simulate sensor updates -->
+<script>
+    function updateSensors() {
+        const temperature = (20 + Math.random() * 10).toFixed(1);
+        const humidity = (50 + Math.random() * 30).toFixed(0);
+        const moisture = (30 + Math.random() * 50).toFixed(0);
+        const light = (200 + Math.random() * 300).toFixed(0);
+
+        document.getElementById('temperature').textContent = temperature + ' °C';
+        document.getElementById('tempProgress').style.width = (temperature*5)+'%';
+        document.getElementById('humidity').textContent = humidity + ' %';
+        document.getElementById('humidityProgress').style.width = humidity+'%';
+        document.getElementById('moisture').textContent = moisture + ' %';
+        document.getElementById('moistureProgress').style.width = moisture+'%';
+        document.getElementById('light').textContent = light + ' lx';
+        document.getElementById('lightProgress').style.width = (light/5)+'%';
+    }
+
+    setInterval(updateSensors, 2000);
+    updateSensors();
+</script>
+
+<style>
+    .card { transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .form-check-input { cursor: pointer; width: 50px; height: 26px; }
+</style>
+{% endblock %}

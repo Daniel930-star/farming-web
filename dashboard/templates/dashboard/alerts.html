@@ -1,0 +1,39 @@
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<div class="container-fluid py-3">
+    <h2 class="mb-4">📢 Alerts & Notifications</h2>
+
+    <div class="row g-4">
+        <!-- Recent Alerts -->
+        <div class="col-md-12">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body">
+                    <h6 class="card-title mb-3"><i class="bi bi-exclamation-triangle me-2"></i> Recent Alerts</h6>
+                    <ul class="list-group" id="alertList">
+                        <li class="list-group-item">No alerts yet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Example alert simulation
+    const alertList = document.getElementById('alertList');
+    const sampleAlerts = [
+        "Water pump activated.",
+        "Humidity is above threshold!",
+        "Temperature dropped below 18°C.",
+        "Fertilizer level low."
+    ];
+    setInterval(() => {
+        const newAlert = document.createElement('li');
+        newAlert.className = "list-group-item";
+        newAlert.textContent = sampleAlerts[Math.floor(Math.random() * sampleAlerts.length)];
+        alertList.prepend(newAlert);
+        if(alertList.children.length > 5) alertList.removeChild(alertList.lastChild);
+    }, 4000);
+</script>
+{% endblock %}

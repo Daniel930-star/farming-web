@@ -1,0 +1,16 @@
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<h2>Lighting Control 💡</h2>
+
+<div class="row g-4 mt-3">
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6>Grow Light</h6>
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input actuator-toggle" type="checkbox" id="growLight"
+                {% if actuators.grow_light %} checked {% endif %}>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

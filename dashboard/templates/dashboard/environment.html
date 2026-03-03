@@ -1,0 +1,20 @@
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<h2>Environment Overview 🌿</h2>
+
+<div class="row g-4 mt-3">
+    {% for sensor in sensor_history %}
+    <div class="col-md-2">
+        <div class="card p-3 text-center">
+            <h6>{{ sensor.created_at|date:"H:i:s" }}</h6>
+            <p>Temp: {{ sensor.temperature }}°C</p>
+            <p>Humidity: {{ sensor.humidity }}%</p>
+            <p>Moisture: {{ sensor.moisture }}%</p>
+            <p>Light: {{ sensor.light }} lux</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No sensor data available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

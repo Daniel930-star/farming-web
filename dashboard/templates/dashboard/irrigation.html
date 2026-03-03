@@ -1,0 +1,59 @@
+{% extends 'dashboard/base.html' %}
+{% block content %}
+<div class="container-fluid py-3">
+    <h2 class="mb-4">💧 Irrigation Control</h2>
+
+    <div class="row g-4">
+
+        <!-- Water Pump -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-water me-2"></i> Water Pump</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="waterPumpToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mist Sprayer -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-cloud-rain me-2"></i> Mist Sprayer</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="mistSprayerToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fertilizer Pump -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-droplet-half me-2"></i> Fertilizer Pump</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="fertilizerPumpToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drain Valve -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-box-arrow-down me-2"></i> Drain Valve</span>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="drainValveToggle">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
